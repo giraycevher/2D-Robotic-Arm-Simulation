@@ -17,7 +17,7 @@
         v1 = [v1;zeros(padding,1)];
     end
     if  Ttotal_2 < T_max
-        padding = numstep-length(q2);r
+        padding = numstep-length(q2);
         q_2_final = q2(end);
     
         q2 = [q2;ones(padding,1)*q_2_final];

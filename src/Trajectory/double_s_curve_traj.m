@@ -1,7 +1,7 @@
-% Main orginaly desigend for 5th Order Trajectory
-% If you requested to Double S Cruve Traj pn main code,use with "Padding" code listed on scr file.
+% Main originally designed for 5th Order Trajectory
+% If you requested to Double S-Curve trajectory in the main code, use it with the "Padding" code in src/.
 
-function [t, q, v, a, j] = Double_S_cruve_traj(T_seg, qs , qf)
+function [t, q, v, a, j] = double_s_curve_traj(T_seg, qs , qf)
 
 
 amax=50;

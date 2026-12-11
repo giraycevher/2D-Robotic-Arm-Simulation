@@ -62,7 +62,7 @@ Required actuator torques ($\tau_1, \tau_2$) and joint angle profiles ($q_1, q_2
   <img src="Dynamics%20Analysis.png" alt="Dynamics Analysis - Joint Torques and Positions" width="750"/>
 </p>
 
-> A high-resolution video recording of the simulation is also available in [`Robot_Arm_Sİm.mp4`](Robot_Arm_S%C4%B0m.mp4).
+> A high-resolution video recording of the simulation is also available in [`Robot_Arm_Sim.mp4`](Robot_Arm_Sim.mp4).
 
 ---
 
@@ -71,14 +71,29 @@ Required actuator torques ($\tau_1, \tau_2$) and joint angle profiles ($q_1, q_2
 ```text
 2D-Robotic-Arm-Simulation/
 ├── src/
-│   ├── main.m                     # Entry point: simulation loop, controller, and animation
-│   ├── Mass_Matrix.m              # Computes inertia matrix M(q)
-│   ├── Centripetal_Matrix.m       # Computes Coriolis/centrifugal matrix C(q, q_dot)
-│   ├── Gravity_Matrix.m           # Computes gravity vector G(q)
-│   └── fifth_order_trajectory.m   # Generates quintic / S-curve reference trajectories
-├── Dynamics Analysis.png          # Joint torque and position time-history plots
-├── Robot Animation.png            # End-effector trajectory path visualization
-├── Robot_Arm_Sm.gif               # Simulation animation output
-├── Robot_Arm_Sİm.mp4              # High-resolution simulation video
-├── LICENSE                        # MIT License
+│   ├── main.m                       # Entry point: simulation loop, controller, and animation
+│   ├── inverse_kinematics.m         # Analytical IK (elbow-up / elbow-down)
+│   ├── Forward_kinematics.m         # Joint angles -> link end positions
+│   ├── Padding.m                    # Aligns segment lengths for the S-curve option
+│   ├── matrix/
+│   │   ├── Mass.m                   # Inertia matrix M(q)
+│   │   ├── coriolis_matrix.m        # Coriolis/centrifugal matrix C(q, q_dot)
+│   │   └── Gravity.m                # Gravity vector G(q)
+│   └── Trajectory/
+│       ├── fifth_order_trajectory.m # Quintic polynomial trajectory
+│       └── double_s_curve_traj.m    # Jerk-limited double S-curve trajectory
+├── Dynamics Analysis.png            # Joint torque and position time-history plots
+├── Robot Animation.png              # End-effector trajectory path visualization
+├── Robot_Arm_Sm.gif                 # Simulation animation output
+├── Robot_Arm_Sim.mp4                # High-resolution simulation video
+├── LICENSE                          # MIT License
 └── README.md
+```
+
+## How to Run
+
+Requires base MATLAB only (no toolboxes).
+
+1. Clone the repository and open MATLAB in the project folder.
+2. Run `src/main.m`. It adds its own subfolders to the path, computes the trajectory and torques, then plays the animation and plots the results.
+3. Change the waypoints in `workspace_traj`, the link masses or `T_sim` at the top of `main.m` to try other motions.

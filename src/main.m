@@ -7,7 +7,7 @@ clc;
 clear;
 close all;
 
-addpath(genpath(fullfile(pwd, 'subfolder')));
+addpath(genpath(fileparts(mfilename('fullpath'))));
 rehash;
 %% System Parameters
 % Define link lengths (meters)
